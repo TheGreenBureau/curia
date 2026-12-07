@@ -3,6 +3,7 @@ import { twMerge } from "tailwind-merge";
 import type { Option } from "@/types/data/options";
 import { compareAsc, compareDesc, format } from "date-fns";
 import type { ArrayOptions, SortDirection } from "@/types/data/queries";
+import { isValidElement, type ReactNode } from "react";
 
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
@@ -173,30 +174,25 @@ export const dateString = (date: Date, time?: boolean) => {
   return day;
 };
 
-export const getNodeText = (node: React.ReactNode): string => {
-  if (node == null) return "";
-
-  switch (typeof node) {
-    case "string":
-    case "number":
-      return node.toString();
-
-    case "boolean":
-      return "";
-
-    case "object": {
-      if (node instanceof Array) return node.map(getNodeText).join("");
-
-      if ("props" in node) return getNodeText(node.props.children);
-
-      console.warn("Unresolved `node` of type:", typeof node, node);
-      return "";
-    } // eslint-ignore-line no-fallthrough
-
-    default:
-      console.warn("Unresolved `node` of type:", typeof node, node);
-      return "";
+export const getNodeText = (node: ReactNode): string => {
+  if (node == null || typeof node === "boolean") {
+    return "";
   }
+
+  if (typeof node === "string" || typeof node === "number") {
+    return node.toString();
+  }
+
+  if (Array.isArray(node)) {
+    return node.map(getNodeText).join("");
+  }
+
+  if (isValidElement<{ children?: ReactNode }>(node)) {
+    return getNodeText(node.props.children);
+  }
+
+  console.warn("Unresolved node of type:", typeof node, node);
+  return "";
 };
 
 export const isDateArraySortedByTime = (arr: Date[]) => {
