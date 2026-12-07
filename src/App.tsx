@@ -9,14 +9,13 @@ import { ModeToggle } from "@/components/ModeToggle";
 import { cn } from "@/lib/utils";
 import { LanguageToggle } from "@/components/LanguageToggle";
 import { useResources } from "@/hooks/useResources";
-import { CuriaLogo, CuriaLogoSVG } from "./components/CuriaLogo";
+import { CuriaLogoSVG } from "./components/CuriaLogo";
 import { Heading } from "./components/ui/headings";
 import { useTranslation } from "react-i18next";
 import { useStore } from "@/hooks/useStore";
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { useGSAP } from "@gsap/react";
 import { gsap } from "gsap";
-import { useLanguage } from "./hooks/useLanguage";
 import { RoughEase } from "gsap/EasePack";
 
 gsap.registerPlugin(useGSAP, RoughEase);

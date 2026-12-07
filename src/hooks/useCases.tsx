@@ -3,7 +3,6 @@ import { useEffect, useState } from "react";
 import { Case } from "@/types/data/case";
 import { produce } from "immer";
 import { Listing } from "@/types/data/listing";
-import { UseQueryResult } from "@tanstack/react-query";
 import { useStore } from "@/hooks/useStore";
 
 export const useCases = () => {

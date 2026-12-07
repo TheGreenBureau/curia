@@ -2,7 +2,6 @@ import { ColumnDef, createColumnHelper } from "@tanstack/react-table";
 import { useTranslation } from "react-i18next";
 import { SortableHeader } from "@/components/ui/data-table";
 import { compareAsc, format, parse } from "date-fns";
-import { isKey } from "@/lib/utils";
 import { useListings } from "@/hooks/queries";
 import { useResources } from "@/hooks/useResources";
 import { Checkbox } from "@/components/ui/checkbox";

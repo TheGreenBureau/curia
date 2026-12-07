@@ -13,8 +13,8 @@ import {
   Calendar as CalendarIcon,
   ChevronLeft,
   ChevronRight,
-} from "lucide-react";
-import { Clock } from "lucide-react";
+  Clock } from "lucide-react";
+
 import * as React from "react";
 import { useImperativeHandle, useRef } from "react";
 
@@ -175,9 +175,10 @@ function getDateByType(date: Date | null, type: TimePickerType) {
       return getValidMinuteOrSecond(String(date.getSeconds()));
     case "hours":
       return getValidHour(String(date.getHours()));
-    case "12hours":
+    case "12hours": {
       const hours = display12HourValue(date.getHours());
       return getValid12Hour(String(hours));
+    }
     default:
       return "00";
   }

@@ -1,16 +1,13 @@
-import { Button } from "@/components/ui/button";
 import {
   Dialog,
   DialogContent,
   DialogHeader,
   DialogTitle,
-  DialogTrigger,
 } from "@/components/ui/dialog";
 import { ListingDocument } from "@/components/pdf/ListingDocument";
 import { useTranslation } from "react-i18next";
 import { PDFViewer } from "@react-pdf/renderer";
 import { ProsecutorListingDocumentProps } from "@/types/data/listing";
-import { PropsWithChildren } from "react";
 import { ProsecutorListingDocument } from "@/components/pdf/ProsecutorListingDocument";
 
 type DocumentDialogProps = ProsecutorListingDocumentProps & {

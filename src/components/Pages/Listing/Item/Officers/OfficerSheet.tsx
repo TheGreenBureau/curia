@@ -29,7 +29,7 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
-import { Officer, OfficerType, OfficerTypeSchema } from "@/types/data/persons";
+import { Officer, OfficerTypeSchema } from "@/types/data/persons";
 import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
 import { produce } from "immer";

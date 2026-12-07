@@ -1,7 +1,7 @@
 import { useTranslation } from "react-i18next";
 import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
-import { CuriaLogo, CuriaLogoSVG } from "@/components/CuriaLogo";
+import { CuriaLogoSVG } from "@/components/CuriaLogo";
 import {
   SquarePlus,
   FolderOpen,
@@ -18,7 +18,6 @@ import {
   useMutateImportListing,
   useMutateOpenListing,
 } from "@/hooks/mutations";
-import styles from "./landing.module.css";
 import { cn } from "@/lib/utils";
 import { badgeVariants } from "@/components/ui/badge";
 import { Defaults } from "@/types/config/defaults";

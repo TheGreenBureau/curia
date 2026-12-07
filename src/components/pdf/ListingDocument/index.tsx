@@ -51,7 +51,7 @@ const getOfficerCaseNumbers = (cases: Case[], type: OfficerType) => {
       (officer) => officer.type === type
     );
 
-    for (let officer of currentOfficers) {
+    for (const officer of currentOfficers) {
       const existingIndex = officerCases.findIndex(
         (existing) => existing.officer.name === officer.name
       );

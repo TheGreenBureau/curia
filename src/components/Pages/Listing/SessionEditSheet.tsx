@@ -23,18 +23,11 @@ import { Label } from "@/components/ui/label";
 import { Checkbox } from "@/components/ui/checkbox";
 import { useLanguage } from "@/hooks/useLanguage";
 import { Textarea } from "@/components/ui/textarea";
-import { Row } from "@/components/ui/rowcol";
 import {
   notePublicityTypes,
-  NotePublicitySchema,
   NotePublicity,
 } from "@/types/data/case";
 import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
 } from "@/components/ui/select";
 import { Separator } from "@/components/ui/separator";
 import { PublicityButton } from "./PublicityButton";

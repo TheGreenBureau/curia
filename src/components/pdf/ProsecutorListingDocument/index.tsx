@@ -63,10 +63,10 @@ export function ProsecutorListingDocument(
   const getProsecutors = () => {
     const prosecutors: string[] = [];
 
-    for (let c of cases) {
+    for (const c of cases) {
       const caseProsecutors = filterOfficerType(c.officers, "prosecutor");
 
-      for (let caseProsecutor of caseProsecutors) {
+      for (const caseProsecutor of caseProsecutors) {
         if (!prosecutors.includes(caseProsecutor.name)) {
           prosecutors.push(caseProsecutor.name);
         }
@@ -99,7 +99,7 @@ export function ProsecutorListingDocument(
     for (let i = 1; i < cases.length; i++) {
       const current = cases[i];
 
-      for (let key of officerTypes.filter((t) => t !== "prosecutor")) {
+      for (const key of officerTypes.filter((t) => t !== "prosecutor")) {
         if (
           !officerArraysEqual(
             filterOfficerType(current.officers, key),
@@ -111,7 +111,7 @@ export function ProsecutorListingDocument(
         }
       }
 
-      for (let key of officerTypes.filter((t) => t === "prosecutor")) {
+      for (const key of officerTypes.filter((t) => t === "prosecutor")) {
         if (
           !officerArraysEqual(
             filterOfficerType(current.officers, key),

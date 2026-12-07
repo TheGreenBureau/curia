@@ -15,32 +15,53 @@ const getOptions = (lang: Lang) => {
   };
 };
 
+const logResourceError = (error: unknown) => {
+  if (error instanceof ZodError) {
+    console.error(error.message);
+  } else {
+    console.error(error);
+  }
+};
+
 const fetchResources = async (lang: Lang): Promise<Resources> => {
   const options = getOptions(lang);
+
+  // Sovelluksen mukana toimitettu aineisto toimii viimeisenä varavaihtoehtona.
   let resources = ResourcesSchema.parse(options.local);
 
   try {
-    const data = await fetch(options.url);
-    resources = ResourcesSchema.parse(await data.json());
+    const response = await fetch(options.url);
+
+    if (!response.ok) {
+      throw new Error(
+        `Resurssien lataus epäonnistui: ${response.status} ${response.statusText}`,
+      );
+    }
+
+    resources = ResourcesSchema.parse(await response.json());
+
     await window.api.saveDataFile({
       data: JSON.stringify(resources),
       filename: options.filename,
     });
-  } catch (e) {
-    if (e instanceof ZodError) {
-      console.log(e.message);
-    } else {
-      console.log(e);
-    }
+  } catch (remoteError: unknown) {
+    logResourceError(remoteError);
 
-    resources = ResourcesSchema.parse(
-      await window.api.loadDataFile({
-        filename: options.filename,
-      })
-    );
-  } finally {
-    return resources;
+    try {
+      // Jos verkkolataus epäonnistuu, kokeillaan aiemmin tallennettua aineistoa.
+      resources = ResourcesSchema.parse(
+        await window.api.loadDataFile({
+          filename: options.filename,
+        }),
+      );
+    } catch (cachedError: unknown) {
+      // Jos tallennettua aineistoakaan ei löydy, käytetään local-muuttujaan
+      // jo alustettua sovelluksen mukana toimitettua aineistoa.
+      logResourceError(cachedError);
+    }
   }
+
+  return resources;
 };
 
 export function useResources() {

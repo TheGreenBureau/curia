@@ -74,7 +74,7 @@ export const getConfig = async (): Promise<AppConfig> => {
 
     cachedConfig = data;
     return data;
-  } catch (err) {
+  } catch  {
     const newConfig = await saveNewConfig();
     cachedConfig = newConfig;
     return newConfig;

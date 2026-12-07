@@ -1,8 +1,9 @@
 import { app, BrowserWindow } from "electron";
 import path from "path";
 import { attachConfigHandles } from "@/lib/main/configHandles";
-import { attachListingsHandles } from "@/lib/main/listingsHandles";
-import { createListingsDir } from "@/lib/main/listingsHandles";
+import { attachListingsHandles , createListingsDir } from "@/lib/main/listingsHandles";
+import started from "electron-squirrel-startup";
+
 import { fi } from "date-fns/locale";
 import { setDefaultOptions } from "date-fns";
 setDefaultOptions({
@@ -11,7 +12,7 @@ setDefaultOptions({
 });
 
 // Handle creating/removing shortcuts on Windows when installing/uninstalling.
-if (require("electron-squirrel-startup")) {
+if (started) {
   app.quit();
 }
 

@@ -1,7 +1,7 @@
 import { Defaults } from "@/types/config/defaults";
-import { Case, CaseCSV, CaseType } from "@/types/data/case";
+import { Case, CaseCSV, CaseType , isCaseCSV } from "@/types/data/case";
 import { parse } from "csv-parse/sync";
-import { isCaseCSV } from "@/types/data/case";
+
 import { v4 as uuidv4 } from "uuid";
 import { Civilian, CivilianType, Officer } from "@/types/data/persons";
 import { Listing } from "@/types/data/listing";
@@ -26,7 +26,7 @@ export const parseCSV = (
   const cases: Case[] = [];
   const errors: string[] = [];
 
-  for (let line of parsed) {
+  for (const line of parsed) {
     if (isCaseCSV(line)) {
       cases.push(processCSVLine(line, type, defaults));
       continue;
@@ -88,7 +88,7 @@ const processBearers = (
 
   const personsWithTitles = plaints.split(",");
 
-  for (let person of personsWithTitles) {
+  for (const person of personsWithTitles) {
     const parts = person.split(" ").map((part) => part.trim());
     const positionString = parts.pop();
 
@@ -159,7 +159,7 @@ const processCases = (
   );
 
   // Add new cases and modify existing
-  for (let csv of csvCases) {
+  for (const csv of csvCases) {
     const currentCase = currentListing.cases.find(
       (c) => c.caseNumber === csv.caseNumber
     );
@@ -211,7 +211,7 @@ const updatedCivilians = (
       csvCivilians.some((csvCiv) => csvCiv.name === civilian.name)
   );
 
-  for (let civilian of csvCivilians) {
+  for (const civilian of csvCivilians) {
     if (
       currentCivilians.some(
         (civ) => civ.name === civilian.name && civ.type === civilian.type

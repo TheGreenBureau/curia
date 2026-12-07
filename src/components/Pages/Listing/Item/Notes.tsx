@@ -19,7 +19,7 @@ export function Notes({
   updateCase,
   saveCase,
 }: NotesProps) {
-  const { t } = useTranslation();
+  useTranslation();
 
   const publicityStatus: NotePublicity = currentCase.notePublicity ?? "private";
 

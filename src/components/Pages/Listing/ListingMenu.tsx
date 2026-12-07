@@ -2,13 +2,11 @@ import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
-  DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import {
   Listing,
-  ListingDocumentProps,
   ProsecutorListingDocumentProps,
 } from "@/types/data/listing";
 import { Button } from "@/components/ui/button";

@@ -1,7 +1,6 @@
 import { useResources } from "@/hooks/useResources";
 import {
   optionsFromCourtValues,
-  optionsFromData,
   validateCourtChoices,
 } from "@/lib/dataFormat";
 import { produce } from "immer";
